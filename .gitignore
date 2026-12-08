@@ -218,3 +218,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# OrbitLink generated datasets
+/data/
+
+# Pipeline execution and audit logs
+/logs/
+
+# SQLite batch-control database
+/metadata/
+
+# Local IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

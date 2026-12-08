@@ -1,0 +1,107 @@
+
+{
+    "config_version": "1.0",
+
+    "source": "CelesTrak",
+
+    "required_columns": [
+        "OBJECT_NAME",
+        "OBJECT_ID",
+        "EPOCH",
+        "MEAN_MOTION",
+        "ECCENTRICITY",
+        "INCLINATION",
+        "RA_OF_ASC_NODE",
+        "ARG_OF_PERICENTER",
+        "MEAN_ANOMALY",
+        "EPHEMERIS_TYPE",
+        "CLASSIFICATION_TYPE",
+        "NORAD_CAT_ID",
+        "ELEMENT_SET_NO",
+        "REV_AT_EPOCH",
+        "BSTAR",
+        "MEAN_MOTION_DOT",
+        "MEAN_MOTION_DDOT"
+    ],
+
+    "numeric_columns": [
+        "MEAN_MOTION",
+        "ECCENTRICITY",
+        "INCLINATION",
+        "RA_OF_ASC_NODE",
+        "ARG_OF_PERICENTER",
+        "MEAN_ANOMALY",
+        "EPHEMERIS_TYPE",
+        "NORAD_CAT_ID",
+        "ELEMENT_SET_NO",
+        "REV_AT_EPOCH",
+        "BSTAR",
+        "MEAN_MOTION_DOT",
+        "MEAN_MOTION_DDOT"
+    ],
+
+    "integer_columns": [
+        "NORAD_CAT_ID",
+        "EPHEMERIS_TYPE",
+        "ELEMENT_SET_NO",
+        "REV_AT_EPOCH"
+    ],
+
+    "unique_key": "NORAD_CAT_ID",
+
+    "range_rules": {
+        "INCLINATION": {
+            "min": 0,
+            "max": 180,
+            "min_inclusive": true,
+            "max_inclusive": true
+        },
+        "ECCENTRICITY": {
+            "min": 0,
+            "max": 1,
+            "min_inclusive": true,
+            "max_inclusive": false
+        },
+        "MEAN_MOTION": {
+            "min": 0,
+            "max": null,
+            "min_inclusive": false,
+            "max_inclusive": false
+        },
+        "RA_OF_ASC_NODE": {
+            "min": 0,
+            "max": 360,
+            "min_inclusive": true,
+            "max_inclusive": false
+        },
+        "ARG_OF_PERICENTER": {
+            "min": 0,
+            "max": 360,
+            "min_inclusive": true,
+            "max_inclusive": false
+        },
+        "MEAN_ANOMALY": {
+            "min": 0,
+            "max": 360,
+            "min_inclusive": true,
+            "max_inclusive": false
+        },
+        "NORAD_CAT_ID": {
+            "min": 0,
+            "max": null,
+            "min_inclusive": false,
+            "max_inclusive": false
+        }
+    },
+
+    "freshness_rules": {
+        "stale_warning_days": 7,
+        "flag_future_epochs": true
+    },
+
+    "quality_policy": {
+        "reject_invalid_records": true,
+        "retain_warning_records": true,
+        "fail_on_missing_columns": true
+    }
+}
