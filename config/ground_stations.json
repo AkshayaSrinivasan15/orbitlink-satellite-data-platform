@@ -1,0 +1,36 @@
+{
+    "config_version": "1.0",
+    "description": "OrbitLink hypothetical ground stations for satellite visibility and communication analysis",
+    "ground_stations": [
+        {
+            "station_id": "GS_CHENNAI",
+            "station_name": "Chennai Ground Station",
+            "country": "India",
+            "latitude_deg": 13.0827,
+            "longitude_deg": 80.2707,
+            "altitude_m": 6,
+            "minimum_elevation_deg": 10,
+            "reference_frequency_hz": 437000000
+        },
+        {
+            "station_id": "GS_OOTY",
+            "station_name": "Ooty Ground Station",
+            "country": "India",
+            "latitude_deg": 11.4102,
+            "longitude_deg": 76.6950,
+            "altitude_m": 2240,
+            "minimum_elevation_deg": 10,
+            "reference_frequency_hz": 437000000
+        },
+        {
+            "station_id": "GS_BOSTON",
+            "station_name": "Boston Ground Station",
+            "country": "United States",
+            "latitude_deg": 42.3601,
+            "longitude_deg": -71.0589,
+            "altitude_m": 43,
+            "minimum_elevation_deg": 10,
+            "reference_frequency_hz": 437000000
+        }
+    ]
+}
