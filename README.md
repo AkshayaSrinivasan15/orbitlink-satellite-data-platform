@@ -1,25 +1,25 @@
-# OrbitLink — Satellite Data Engineering and Communication Analysis
+# OrbitLink — Satellite Data Engineering and Communication Research
 
-OrbitLink combines data engineering with satellite communication modelling. The project collects and preserves orbital elements from CelesTrak, validates and versions them, and uses the historical data to predict satellite positions, ground-station contact windows and radio-frequency (RF) quantities. It has a local Python workflow and a Databricks lakehouse implementation.
+OrbitLink investigates the role of orbital data freshness in satellite communication planning. It brings together real satellite orbital data, a Databricks lakehouse, orbital propagation and radio-frequency (RF) analysis to study how different orbital element sets affect predicted positions, contact windows and frequency correction.
 
-The research question is whether predictions from older and newer orbital elements disagree enough to matter when planning satellite contacts and frequency correction. The experiment compares two archived snapshots for Hubble, ISS and NOAA-20 using the same time interval and hypothetical ground stations.
+The research experiment compares two historical CelesTrak snapshots for Hubble, ISS and NOAA-20 over the same 24-hour interval, using hypothetical ground stations in Chennai, Ooty and Boston. The Python implementation provides a reusable scientific processing and testing foundation for the lakehouse.
 
 **[Read the technical research report (PDF)](docs/OrbitLink_Research_Report.pdf)** · **[Experiment evidence](docs/research/20261224T054610901839Z/)** · **[Databricks setup](docs/DATABRICKS_SETUP.md)**
 
 ## Architecture
 
-![OrbitLink architecture: local batch pipeline, Databricks lakehouse and research workflow](docs/architecture.png)
+![OrbitLink architecture: satellite ingestion, Databricks lakehouse and research workflow](docs/architecture.png)
 
 - **Ingestion:** timestamped General Perturbations (GP) CSV snapshots from the [CelesTrak active-satellite feed](https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv).
 - **Data quality:** configuration-driven schema, numeric, integer, uniqueness, orbital range and epoch checks. Invalid rows are quarantined; valid rows with freshness warnings are retained. Batch identifiers, source filenames, ingestion times, processing times and ruleset versions provide lineage.
-- **Incremental processing:** the local SQLite control database and cloud Delta control table record batch state and SHA-256 checksums of source files and validation rules. Unchanged successful batches are skipped; changed sources, changed rules, failed or interrupted batches and missing outputs can trigger processing. The cloud implementation also reconciles per-batch output counts.
+- **Incremental processing:** checksum-based batch control tracks source and validation-rule changes, skips unchanged batches, identifies failed or interrupted runs, and reconciles output counts.
 - **Historical modelling:** SCD Type 2-style orbital versions with hash-based change detection, validity intervals, current-version indicators and latest-snapshot presence. Absence from a snapshot is not treated as proof of satellite decay.
-- **Gold:** run-specific local CSV outputs with a manifest and checksums, and managed Gold Delta tables in Databricks. The same science functions are reused in both implementations.
+- **Gold analytics:** managed Delta tables for satellite positions, passes, communication samples and per-pass summaries, using reusable orbital propagation and RF functions.
 - **Research:** a separate notebook reads archived Silver observations, compares older and newer predictions, validates the results and writes run-specific evidence to a Unity Catalog volume.
 
-The local-to-cloud transfer and notebook execution are manual in this version. The cloud batch workflow updates Bronze and Silver data for affected batches; history refresh and Gold or research execution are separate operations. There is no deployed ADF pipeline, continuously running scheduler or live RF receiver.
+The pipeline uses timestamped snapshots throughout. The batch-control workflow processes affected batches, and the versioned observations are the common input to the Gold analytics and the research experiment.
 
-**Technology:** Python 3.12, pandas, NumPy, SQLite, PySpark, Databricks Free Edition, Delta Lake, Unity Catalog, Skyfield, SGP4, Matplotlib, pytest and Git.
+**Technology:** Databricks, PySpark, Delta Lake, Unity Catalog, Python, pandas, NumPy, SQLite, Skyfield, SGP4, Matplotlib, pytest and Git.
 
 ## Dataset and historical results
 
@@ -31,7 +31,7 @@ The two archived CelesTrak snapshots contain 17 source fields per record, includ
 | 30 Nov 2026, 14:34:56 | 16,925 |
 | **Total observations** | **33,717** |
 
-The local historical pipeline reported 17,036 distinct satellite IDs, 33,717 orbital versions, 16,681 superseded versions, and 17,036 latest-known versions. Of those latest-known IDs, 16,925 were present in the newer snapshot and 111 were absent. Both batches reconciled without quarantined real records; this does not mean every accepted record was warning-free.
+The historical pipeline reported 17,036 distinct satellite IDs, 33,717 orbital versions, 16,681 superseded versions, and 17,036 latest-known versions. Of those latest-known IDs, 16,925 were present in the newer snapshot and 111 were absent. Both batches reconciled without quarantined real records; this does not mean every accepted record was warning-free.
 
 The archived Gold run using the newer snapshot and three configured ground stations produced 3 satellite positions, 33 complete passes, 1,370 RF samples and 33 pass summaries. These are results for the fixed case, not general performance benchmarks.
 
@@ -92,7 +92,11 @@ The [run manifest](docs/research/20261224T054610901839Z/run_manifest.json) speci
 
 ## Getting started
 
-### Local workflow
+### Databricks lakehouse
+
+The notebooks use a preconfigured Unity Catalog catalog, managed volume, Delta tables and serverless Python/Spark compute. See the [setup and execution guide](docs/DATABRICKS_SETUP.md) for initial loading, dependency requirements, bootstrap sequencing and rerun cautions. The historical experiment expects the original two snapshots; simply loading a newer live catalog will not satisfy its fixed research assertions.
+
+### Python development and reproducibility
 
 Run from the repository root. Python 3.12 and the dependency versions pinned in [Requirements.txt](Requirements.txt) were used for the local implementation.
 
@@ -119,17 +123,13 @@ python -m src.run_gold_pipeline --silver-file data/silver/satellites_20261130T14
 
 For other snapshots, replace the input filename and prediction period with appropriate values, and select NORAD IDs present in the input. Use a prediction time close to those orbital epochs. Gold output is written to `data/gold/runs/<run_id>/`; SQLite metadata, local CSVs and logs are Git-ignored.
 
-### Databricks workflow
-
-The notebooks use a preconfigured Unity Catalog catalog, managed volume, Delta tables and serverless Python/Spark compute. See the [setup and execution guide](docs/DATABRICKS_SETUP.md) for initial loading, dependency requirements, bootstrap sequencing and rerun cautions. The historical experiment expects the original two snapshots; simply loading a newer live catalog will not satisfy its fixed research assertions.
-
 ## Verification and tests
 
-**Local verification: 119 tests passed, 0 failed.** 18 Skyfield/NumPy dependency deprecation warnings were reported.
+**Local verification: 119 tests passed, 0 failed.** The test run reported 18 Skyfield/NumPy dependency deprecation warnings.
 
-Local pytest suites cover validation and quarantining, checksum-based batch decisions, interrupted or failed runs, data reconciliation, historical versions and deterministic outputs, orbital geometry, physics equations, pass sampling and Gold integration. Run `python -m pytest -q` to verify the suite in your environment.
+The pytest suites cover validation and quarantining, checksum-based batch decisions, interrupted or failed runs, data reconciliation, historical versions and deterministic outputs, orbital geometry, physics equations, pass sampling and Gold integration. Run `python -m pytest -q` to verify the suite in your environment.
 
-Cloud notebook `07_cloud_integration_tests.ipynb` defines eight controlled records (three accepted, five quarantined) to exercise the shared PySpark validation module. The research notebook checks input identity, prediction pairing, contact-window matching, RF equation consistency, sampling intervals and artifact integrity. These checks verify computational behaviour; they are not validation against external precise ephemerides or real RF observations.
+Notebook `07_cloud_integration_tests.ipynb` defines eight controlled records (three accepted, five quarantined) to exercise the shared PySpark validation module. The research notebook checks input identity, prediction pairing, contact-window matching, RF equation consistency, sampling intervals and artifact integrity. These checks verify computational behaviour; they are not validation against external precise ephemerides or real RF observations.
 
 ## Repository structure
 
@@ -175,7 +175,7 @@ orbitlink-satellite-data-platform/
 - Extend the experiment to multiple element ages, more satellites and longer observation periods.
 - Compare orbital results with independent precise ephemerides and time-aligned RF observations where available.
 - Evaluate sensitivity to sampling interval and elevation threshold.
-- Extend ingestion to additional sources and automate orchestration in a future stage.
+- Extend ingestion to additional sources and introduce scheduled orchestration.
 
 ## References
 

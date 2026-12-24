@@ -1,6 +1,6 @@
 # Databricks execution guide
 
-OrbitLink uses Databricks Free Edition and Unity Catalog. This is a guide to the manually bootstrapped workspace used for the experiment, not a one-command deployment or an automated job. Use a sandbox catalog and check notebook cells before running them, especially notebook 04's controlled reprocessing and the table replacement operations.
+OrbitLink uses Databricks and Unity Catalog. This guide describes the initial workspace setup, batch processing and notebook execution used for the experiment. Use a sandbox catalog and check notebook cells before running them, especially notebook 04's controlled reprocessing and the table replacement operations.
 
 ## 1. Prepare the workspace
 
@@ -106,4 +106,4 @@ python docs/verify_research.py
 
 ## Scope
 
-The architecture demonstrates batch processing, lineage, versioning, data-quality tests and reproducible computational satellite analysis. It does not claim live data streaming, autonomous orchestration, operational receiving stations, or measured orbital and RF accuracy. The SQL above describes the manual initialisation required by the committed notebooks; workspace permissions and runtime differences may require adaptation.
+The architecture demonstrates batch processing, lineage, versioning, data-quality tests and reproducible computational satellite analysis. The SQL above describes the manual initialisation required by the committed notebooks; workspace permissions and runtime differences may require adaptation.
