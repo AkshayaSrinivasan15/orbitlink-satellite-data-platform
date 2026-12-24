@@ -1,0 +1,99 @@
+{
+  "run_id": "20261224T054610901839Z",
+  "source_table": "orbitlink.silver.satellite_observations",
+  "satellite_ids": [
+    20580,
+    25544,
+    43013
+  ],
+  "older_batch": "satellites_20261026T084540Z",
+  "newer_batch": "satellites_20261130T143456Z",
+  "prediction_start": "2026-11-30T15:00:00+00:00",
+  "prediction_end": "2026-12-01T15:00:00+00:00",
+  "orbital_sampling_minutes": 30,
+  "rf_sampling_seconds": 10,
+  "reference_frequency_hz": 437000000,
+  "software_versions": {
+    "python": "3.12.3",
+    "pandas": "2.3.3",
+    "numpy": "2.3.4",
+    "skyfield": "1.55",
+    "sgp4": "2.27",
+    "matplotlib": "3.10.6"
+  },
+  "scope": "Model prediction disagreement, not measured error",
+  "outputs": {
+    "research_inputs.csv": {
+      "records": 6,
+      "bytes": 2305,
+      "sha256": "ae2b879cb56e6ddb4e994199bc87f908730b1f2cbc3f65983dd219aee70bade0"
+    },
+    "propagation_predictions.csv": {
+      "records": 294,
+      "bytes": 108146,
+      "sha256": "d4930f0409c7f6038675604c1f64027a4933334a0534fb3bfb272655f4223120"
+    },
+    "orbital_comparisons.csv": {
+      "records": 147,
+      "bytes": 28157,
+      "sha256": "5a86e080938c2c45711202520411e7eac3ce28ecfdea2fcea26242c5f36cc54e"
+    },
+    "orbital_summary.csv": {
+      "records": 3,
+      "bytes": 602,
+      "sha256": "cd93c0f0ee85f7810f6d3b90876b3ea16856b7f01a90debcfa7cc2d638a57164"
+    },
+    "pass_scenarios.csv": {
+      "records": 18,
+      "bytes": 865,
+      "sha256": "1b21c871e5239be50db85c5f2944386483e8d0743cbea56acf61f6e1350fb650"
+    },
+    "predicted_passes.csv": {
+      "records": 66,
+      "bytes": 31375,
+      "sha256": "928893b5cb2905dd089909aafcabb5d29f6618764cd7302d925b4b60430486f8"
+    },
+    "contact_comparisons.csv": {
+      "records": 33,
+      "bytes": 10017,
+      "sha256": "d3fec8fabefbeb42dfe821ce2ee9afd6c8e8bfbe1cdee263cb1b7493011123a5"
+    },
+    "contact_summary.csv": {
+      "records": 3,
+      "bytes": 398,
+      "sha256": "5d54b42c657503e7d8d17f0e10e436847aa7a92568bb7246ac5881400f595c23"
+    },
+    "unmatched_passes.csv": {
+      "records": 0,
+      "bytes": 414,
+      "sha256": "e5e4c755539bc4e140eb982aca616ff5393d1242b56174e7a58a351b045e9534"
+    },
+    "rf_samples.csv": {
+      "records": 1182,
+      "bytes": 468048,
+      "sha256": "e671134d4047e9c50fc7d1a3f0b6c73b58cb2a17b39ade3c1de88559007b1e7c"
+    },
+    "rf_summary.csv": {
+      "records": 3,
+      "bytes": 416,
+      "sha256": "38360ee768584fc607e5a5f308faccd4ccc0b93368d6a234cadb22a7749ae8c2"
+    },
+    "propagation_failures.csv": {
+      "records": 0,
+      "bytes": 73,
+      "sha256": "a4ee2cae3afdd25c2178fa650604f9acea4c52c0f6c385c23c3cebea3667acbb"
+    },
+    "orbital_freshness.png": {
+      "bytes": 544583,
+      "sha256": "c232bc9c54078c99615c9bfcd198ba9b2fa04c0b5e1871baaf678a7a3ac727da"
+    },
+    "ooty_communication_case_study.png": {
+      "bytes": 279132,
+      "sha256": "e082915b2f4e875ad39475e0550375645698afd3963e89646dc96a3707a49b5b"
+    },
+    "ground_stations.json": {
+      "bytes": 1023,
+      "sha256": "f8a1c2619b7fbf98edb261f9dd6eccdaec054c9680e7543b7877756e16e53042"
+    }
+  }
+}

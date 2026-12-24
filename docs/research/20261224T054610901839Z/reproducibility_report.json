@@ -1,0 +1,56 @@
+{
+  "current_run": "20261224T054610901839Z",
+  "baseline_run": "20261223T193328815938Z",
+  "artifact_integrity": "PASS",
+  "computational_reproducibility": "PASS",
+  "dataset_comparisons": [
+    {
+      "DATASET": "research_inputs.csv",
+      "STATUS": "BYTE_IDENTICAL"
+    },
+    {
+      "DATASET": "propagation_predictions.csv",
+      "STATUS": "BYTE_IDENTICAL"
+    },
+    {
+      "DATASET": "orbital_comparisons.csv",
+      "STATUS": "BYTE_IDENTICAL"
+    },
+    {
+      "DATASET": "orbital_summary.csv",
+      "STATUS": "BYTE_IDENTICAL"
+    },
+    {
+      "DATASET": "pass_scenarios.csv",
+      "STATUS": "BYTE_IDENTICAL"
+    },
+    {
+      "DATASET": "predicted_passes.csv",
+      "STATUS": "BYTE_IDENTICAL"
+    },
+    {
+      "DATASET": "contact_comparisons.csv",
+      "STATUS": "BYTE_IDENTICAL"
+    },
+    {
+      "DATASET": "contact_summary.csv",
+      "STATUS": "BYTE_IDENTICAL"
+    },
+    {
+      "DATASET": "unmatched_passes.csv",
+      "STATUS": "BYTE_IDENTICAL"
+    },
+    {
+      "DATASET": "rf_samples.csv",
+      "STATUS": "BYTE_IDENTICAL"
+    },
+    {
+      "DATASET": "rf_summary.csv",
+      "STATUS": "BYTE_IDENTICAL"
+    },
+    {
+      "DATASET": "propagation_failures.csv",
+      "STATUS": "BYTE_IDENTICAL"
+    }
+  ]
+}
